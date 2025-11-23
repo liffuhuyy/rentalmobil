@@ -74,6 +74,14 @@
                                     </div>
                                 </td>
                         @endforeach
+                        <!--belum ada data-->
+                        @if ($users->isEmpty())
+                            <tr>
+                                <td colspan="5" class="px-6 py-4 text-center text-gray-500">Belun ada data yang
+                                    ditemukan.
+                                </td>
+                            </tr>
+                        @endif
                     </tbody>
                 </table>
             </div>

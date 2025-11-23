@@ -7,7 +7,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js" crossorigin="anonymous"></script>
     <script src="https://unpkg.com/alpinejs" defer></script>
 
-    <title>CaRent - Rental Kendaraan</title>
+    <title>GoRenK - Rental Kendaraan</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         html {
@@ -32,21 +32,23 @@
     {{-- Navbar --}}
     <header class="bg-[#1e293b]/90 backdrop-blur-md fixed top-0 left-0 right-0 z-50 shadow-lg">
         <div class="max-w-7xl mx-auto flex items-center justify-between p-4">
-            <h1 class="text-2xl font-bold text-yellow-400">CaRent</h1>
+            <h1 class="text-2xl font-bold text-yellow-400">GoRenK</h1>
 
-            {{-- Navigasi utama --}}
-            <nav class="hidden md:flex items-center space-x-6">
-                <a href="#beranda" class="hover:text-yellow-400 transition">Beranda</a>
-                <a href="#mobil" class="hover:text-yellow-400 transition">Daftar kendaraan</a>
-                <a href="#tentang" class="hover:text-yellow-400 transition">Tentang</a>
-                <a href="#kontak" class="hover:text-yellow-400 transition">Kontak</a>
-            </nav>
+            {{-- Navigasi utama – hanya tampil di halaman home --}}
+            @if (!request()->routeIs('kendaraan.semua'))
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="#beranda" class="hover:text-yellow-400 transition">Beranda</a>
+                    <a href="#mobil" class="hover:text-yellow-400 transition">Daftar kendaraan</a>
+                    <a href="#tentang" class="hover:text-yellow-400 transition">Tentang</a>
+                    <a href="#kontak" class="hover:text-yellow-400 transition">Kontak</a>
+                </nav>
+            @endif
 
             {{-- Tombol login --}}
             <div class="flex items-center">
                 <button id="btnLogin"
                     class="bg-yellow-500 text-black font-semibold px-4 py-2 rounded-lg hover:bg-yellow-400 transition">
-                    Login
+                    Masuk
                 </button>
             </div>
         </div>
@@ -78,10 +80,12 @@
 
     <footer class="bg-[#0f172a] text-gray-400 py-6 mt-16 border-t border-gray-700">
         <div class="max-w-7xl mx-auto text-center">
-            <p>&copy; {{ date('Y') }} <span class="text-yellow-400 font-semibold">CaRent</span>. All rights
+            <p>&copy; {{ date('Y') }} <span class="text-yellow-400 font-semibold">GoRenK</span>. All rights
                 reserved.</p>
         </div>
     </footer>
+    @yield('popup')
+    @yield('script')
 
     {{-- Script Modal Login --}}
     <script>

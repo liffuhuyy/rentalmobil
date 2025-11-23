@@ -6,12 +6,17 @@ use App\Http\Controllers\DataUserController;
 use App\Http\Controllers\DataKendaraanController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\HargaController;
+use App\Http\Controllers\SewaController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/kendaraan', [HomeController::class, 'semuaKendaraan'])->name('kendaraan.semua');
+
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login']);
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
-Route::get('/register', [LoginController::class, 'register'])->name('register');
+Route::get('/register', [LoginController::class, 'showRegisterForm'])->name('register');
+Route::post('/register', [LoginController::class, 'register'])->name('register.post');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/admin/dashboard', function () {
@@ -29,7 +34,10 @@ Route::middleware(['auth'])->group(function () {
         ->name('users.generateTempPassword');
 
     // Admin Data Kendaraan
-    Route::get('/admin/data-kendaraan', [DataKendaraanController::class, 'index'])->name('admin.data_kendaraan.index');
+    Route::get('/admin/data-kendaraan', [DataKendaraanController::class, 'index'])->name('admin.data_kendaraan');
+    Route::post('/admin/data-kendaraan', [DataKendaraanController::class, 'store'])->name('admin.data_kendaraan.store');
+    Route::put('/admin/data-kendaraan/{id}', [DataKendaraanController::class, 'update'])->name('admin.data_kendaraan.update');
+    Route::delete('/admin/data-kendaraan/{id}', [DataKendaraanController::class, 'destroy'])->name('admin.data_kendaraan.destroy');
 
     // Admin Kategori
     Route::get('/admin/kategori', [KategoriController::class, 'index'])->name('admin.kategori');
@@ -37,10 +45,16 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/admin/kategori/{id}/edit', [KategoriController::class, 'edit'])->name('admin.kategori.edit');
     Route::put('/admin/kategori/{id}', [KategoriController::class, 'update'])->name('admin.kategori.update');
     Route::delete('/admin/kategori/{id}', [KategoriController::class, 'destroy'])->name('admin.kategori.destroy');
+
+    // Admin Harga
+    Route::get('/admin/harga', [HargaController::class, 'index'])->name('admin.harga');
+    Route::post('/admin/harga', [HargaController::class, 'store'])->name('admin.harga.store');
+    Route::put('/admin/harga/{id}', [HargaController::class, 'update'])->name('admin.harga.update');
+    Route::delete('/admin/harga/{id}', [HargaController::class, 'destroy'])->name('admin.harga.destroy');
 });
 
-Route::middleware(['auth'])->group(function () {
-    Route::get('/home', function () {
-        return view('customer.home');
-    });
+Route::middleware(['auth', 'customer'])->group(function () {
+    Route::get('/beranda', [HomeController::class, 'beranda'])->name('customer.beranda');
+
+    Route::get('/kendaraan/{id}', [HomeController::class, 'detailKendaraan'])->name('kendaraan.detail');
 });

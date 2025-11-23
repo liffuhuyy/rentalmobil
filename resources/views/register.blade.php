@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar | CaRent</title>
+    <title>Daftar | GoRenK</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
@@ -136,7 +136,7 @@
 <body>
     <div class="modal-bg">
         <section class="modal-box">
-            <h1>CaRent</h1>
+            <h1>GoRenK</h1>
             <h2>Buat Akun Baru</h2>
 
             <form method="POST" action="{{ route('register') }}">
@@ -185,7 +185,40 @@
                 </a>
             </div>
         </section>
+        @if (session('success'))
+            <div class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center" id="successModal">
+                <div class="bg-white p-5 rounded-xl shadow-xl max-w-sm w-full animate-[fadeIn_0.3s]">
+                    <h3 class="text-xl font-semibold text-green-600 mb-3">Berhasil</h3>
 
+                    <p class="text-gray-700 text-sm mb-4">
+                        {{ session('success') }}
+                    </p>
+
+                    <button onclick="document.getElementById('successModal').remove()"
+                        class="w-full py-2 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700">
+                        Oke
+                    </button>
+                </div>
+            </div>
+        @endif
+        @if ($errors->any())
+            <div class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center" id="errorModal">
+                <div class="bg-white p-5 rounded-xl shadow-xl max-w-sm w-full animate-[fadeIn_0.3s]">
+                    <h3 class="text-xl font-semibold text-red-600 mb-3">Registrasi Gagal</h3>
+
+                    <ul class="text-gray-700 text-sm mb-4">
+                        @foreach ($errors->all() as $error)
+                            <li>• {{ $error }}</li>
+                        @endforeach
+                    </ul>
+
+                    <button onclick="document.getElementById('errorModal').remove()"
+                        class="w-full py-2 bg-red-600 text-white rounded-lg font-semibold hover:bg-red-700">
+                        Mengerti
+                    </button>
+                </div>
+            </div>
+        @endif
     </div>
 </body>
 
